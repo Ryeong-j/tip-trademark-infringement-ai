@@ -13,7 +13,7 @@
 1. [프로젝트 개요](#1-프로젝트-개요)
 2. [LangGraph 워크플로우](#2-langgraph-워크플로우)
 3. [핵심 기능 상세](#3-핵심-기능-상세)
-4. [기술 스택](#4-기술-스택)
+4. [기술 스택 및 선정 과정](#4-기술-스택)
 5. [LLM 역할 및 모델 구성](#5-llm-역할-및-모델-구성)
 6. [프로젝트 구조](#6-프로젝트-구조)
 7. [인프라 및 배포](#7-인프라-및-배포)
@@ -59,6 +59,7 @@
 
 보호 상표와 수집 상표 1:1 쌍마다 아래 워크플로우가 실행됩니다.
 
+복잡한 로직 끝에 변리사가 확인하는 결과는 이메일로 전송된 보고서 1장 뿐이기에, 조회된 판례 정보 및 생성된 보고서의 품질이 무엇보다 중요하여 Correvtive한 RAG를 구축하기로 결정하였습니다.
 <p align="center">
   <img src="assets/rag.PNG" alt="TIP workflow"/>
 </p>
@@ -171,8 +172,48 @@ DB에 사전 저장된 보호 상표명 벡터(jina-embedding-v3)에 대해 수�
 | **Korean NLP** | MeCab-ko, g2pk, jamo, rapidfuzz | 형태소 분석, 발음 변환, 자모 분해, 문자열 유사도 |
 | **Framework** | LangChain, Pydantic v2, Jinja2 | LLM 인터페이스, 데이터 검증, 프롬프트 템플릿 |
 | **Infra** | Azure ML (Compute Cluster, Pipeline, Schedule) | 일일 배치 실행, 자동 스케일링, Cron 스케줄 |
-| **Async** | asyncio, asyncpg, aiohttp | 비동기 DB 연결, 비동기 API 호출 |
 | **Container** | Docker | 커스텀 런타임 환경 (MeCab-ko, Java 등 시스템 의존성 포함) |
+
+담당한 기술 중 핵심 기술에 대한 구현 과정에 대해 설명드리겠습니다.
+
+### 1. jina-embedding-v3 (용도 : 보호 상표명과 수집 상표명 임베딩)
+대량의 수집 상표를 모두 모니터링 시스템(LangGraph Workflow)에 통과 시키기에는 한계가 있어, 대상 상표 정보 조회 시 보호 상표명과 수집 상표명에 대한 의미적인 유사도를 측정하여 1차적으로 필터링합니다.
+
+- 첫번째로 Hugging Face 상에서 목적에 맞는 Semantic Textual Similarity(의미적 유사성 지표)와 Bitext Mining(서로 다른 언어 의미적 유사성 지표) 값이 높은 상위 2개 모델을 후보군으로 채택하였습니다.
+  
+![embedding 모델 비교](assets/tip-embedding-models.PNG)
+
+- 각각의 모델로 기준 상표명과 대조 상표명의 유사도를 측정한 결과, 우측 빨간색 박스의 multilingual 모델은 실제 유사도 관계없이 모든 대조 상표명에 대한 유사도 점수를 80점 이상으로 측정하였습니다. 반면 jina 모델은 실제 유사도와 동일하게 점수가 고르게 분포되었습니다. 이에 multilingual 모델은 변별력이 부족하여 제외하였고 질 높은 필터링을 위해 jina 모델을 채택 및 파인튜닝 하기로 결정하였습니다.
+
+![embedding 모델 로컬 테스트](assets/tip-embedding-vs.jpg)
+
+- 유사한 상표명은 더 가깝게, 유사하지 않은 상표명은 더 멀게 측정할 수 있도록 Positive 데이터만으로 학습이 가능한 MNRL(Multiple Negatives Ranking Loss) 손실 함수를 이용하여 파인 튜닝을 진행하였습니다.
+- 초기에는 1개 상표명에 대한 Positive 데이터를 10개 이상으로 생성하여 진행하였으나 학습 왜곡이 발생하였습니다. 동일 배치안에 나머지 Positive 데이터들이 Negative로 간주되었기 때문입니다.
+- 문제를 해결하기 위해 1개 상표명에 대한 Positive 데이터는 최소화하고 전체 학습 데이터 셋의 양을 대폭 늘려 다양성을 확보하였습니다.
+- 그 결과 유사한 상표명의 유사도 점수는 더 높게, 유사하지 않는 상표명의 점수는 더 낮게 측정하여  Accuracy를 85%에서 93%로 개선할 수 있었습니다.
+
+![embedding 모델 결과](assets/tip-embedding-result.jpg)
+
+### 2. Qwen 2.5-7B (용도 : 변리사용 보고서 생성)
+변리사용 보고서는 보다 전문적이고 정교한 용어들로 구성되어야 하며, LLM이 관련 판례를 이해할 수 있어야 합니다. Pre Training된 LLM으로는 한계가 있다고 판단하여 법률 도메인 특화 sLLM 파인튜닝을 결정하였습니다. 또한, 보고서는 제공된 판례에 기반하여 프롬프트 지시대로 생성되어야 하므로 이 부분을 sLLM 선정 과정 기준으로 세웠습니다.
+
+- Azure Machine Learning 16GB VRAM이라는 제한된 환경에서 학습이 가능한 동급 모델들 중, MMLU-Pro(지식 및 추론 능력)와 MT-Bench(지시 이행 능력)가 가장 우수한 모델을 선택하였습니다.
+  
+![sLLM 모델 비교](assets/tip-llm-benchmark.jpg)
+
+- 모델의 가중치만으로도 16GB를 넘어서 QLoRA 4bit 양자화 기법을 적용하여 메모리를 압축함으로써 안정적 학습이 가능하였습니다.
+
+![sLLM 모델 가중치](assets/tip-qwen-weight.jpg)
+
+- 하지만 대량의 텍스트(평균 5천 토큰 이상)로 이루어진 실제 판례정보와 보고서가 학습 데이터로 활용되어야 했으므로, 데이터의 양이 충분하지 않은 상황이였습니다.
+- 그래서 batch size와 ephocs을 VRAM 한계치 내에서 최대한으로 설정하였고 learning rate를 한단계 낮게 설정하여 정밀한 학습을 유도했습니다.
+
+![sLLM 하이퍼파라미터](assets/tip-hyperparam.PNG)
+
+- 그 결과 Training Loss가 1.2에 수렴했고 전문적인 변리사용 보고서를 생성할 수 있었습니다.
+- 다만, 한정된 기간 안에 학습 데이터를 충분하게 생성하지 못하여 오버 피팅이 되지 않는 선에서 Training Loss를 더 이상적인 범위에 수렴시키지 못한 것이 아쉬움으로 남습니다.
+
+![sLLM 하이퍼파라미터](assets/tip-sllm-result.jpg)
 
 ---
 
