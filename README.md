@@ -181,7 +181,7 @@ DB에 사전 저장된 보호 상표명 벡터(jina-embedding-v3)에 대해 수�
 
 - 첫번째로 Hugging Face 상에서 목적에 맞는 Semantic Textual Similarity(의미적 유사성 지표)와 Bitext Mining(서로 다른 언어 의미적 유사성 지표) 값이 높은 상위 2개 모델을 후보군으로 채택하였습니다.
   
-![embedding 모델 비교](assets/tip-embedding-models.PNG)
+![embedding 모델 비교](assets/tip-embedding-models.jpg)
 
 - 각각의 모델로 기준 상표명과 대조 상표명의 유사도를 측정한 결과, 우측 빨간색 박스의 multilingual 모델은 실제 유사도 관계없이 모든 대조 상표명에 대한 유사도 점수를 80점 이상으로 측정하였습니다. 반면 jina 모델은 실제 유사도와 동일하게 점수가 고르게 분포되었습니다. 이에 multilingual 모델은 변별력이 부족하여 제외하였고 질 높은 필터링을 위해 jina 모델을 채택 및 파인튜닝 하기로 결정하였습니다.
 
