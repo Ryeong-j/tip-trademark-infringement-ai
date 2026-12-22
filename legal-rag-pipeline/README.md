@@ -8,7 +8,7 @@
 
 | 담당 | 상위 프로젝트 | 기간 | 구분 |
 |:---:|:---:|:---:|:---:|
-| 정성령 · LLM Engineer (Legal Data & RAG) | [TIP](../README.md) · 우수상 | 2026.02 (20일) | MS AI School 8기 3차 프로젝트 |
+| 정성령<br>LLM Engineer · Legal Data & RAG | [TIP](../README.md) · 우수상 | 2026.02 (20일) | MS AI School 8기<br>3차 프로젝트 |
 
 ## 목차
 
@@ -32,7 +32,7 @@
 
 | 입력 | 출력 | 쓰는 곳 |
 |---|---|---|
-| 상표 판결문 요지집 22·24·25호 PDF | PostgreSQL + pgvector `tbl_precedent` (3072차원 청크 벡터) | 본 시스템의 판례 검색·검증 노드 |
+| 상표 판결문 요지집<br>22·24·25호 PDF | PostgreSQL + pgvector `tbl_precedent`<br>(3072차원 청크 벡터) | 본 시스템의<br>판례 검색·검증 노드 |
 
 ---
 
@@ -42,13 +42,13 @@
 
 | 단계 | 처리 | 사용 기술 |
 |---|---|---|
-| step0 파싱 | 본문은 PyMuPDF로 뽑고 표는 이미지로 렌더링해 OCR로 읽습니다. 사건번호 이력, 지정상품, 상표 이미지를 저장합니다. | PyMuPDF, Tesseract (kor+eng) |
-| step1 정제 | OCR 노이즈 단어와 쪽 번호를 지우고, 흩어진 글자·조사와 법률 용어 띄어쓰기를 바로잡습니다. | 정규식 |
-| step2 청킹 | 문장 임베딩 유사도와 장·항 구조 규칙으로 청크를 나누고, topic과 HML 패턴을 붙입니다. | Azure OpenAI 임베딩, NumPy |
-| step3 임베딩 | 사건번호·topic·HML 태그를 붙인 청크를 16개씩 3072차원 벡터로 바꿉니다. | text-embedding-3-large |
-| step4 적재 | pgvector 확장과 테이블을 확인하고 50건 단위로 커밋합니다. | SQLAlchemy, pgvector |
-| step5 검색 | 법리 쿼리 5개를 만들고 HML 가중 하이브리드 검색으로 상위 50건을 고릅니다. | gpt-4o, pgvector |
-| step6 검증 | LLM 판사가 후보를 보고 채택·쿼리 재작성·웹 검색 중 하나를 고릅니다. | gpt-4o, Structured Output |
+| step0 파싱 | 본문은 PyMuPDF로 뽑고,<br>표는 이미지로 렌더링해 OCR로 읽습니다.<br>사건번호 이력, 지정상품, 상표 이미지를 저장합니다. | PyMuPDF<br>Tesseract (kor+eng) |
+| step1 정제 | OCR 노이즈 단어와 쪽 번호를 지우고,<br>흩어진 글자·조사와 법률 용어 띄어쓰기를 바로잡습니다. | 정규식 |
+| step2 청킹 | 문장 임베딩 유사도와 장·항 구조 규칙으로 청크를 나누고,<br>topic과 HML 패턴을 붙입니다. | Azure OpenAI 임베딩<br>NumPy |
+| step3 임베딩 | 사건번호·topic·HML 태그를 붙인 청크를<br>16개씩 3072차원 벡터로 바꿉니다. | text-embedding-3-large |
+| step4 적재 | pgvector 확장과 테이블을 확인하고<br>50건 단위로 커밋합니다. | SQLAlchemy<br>pgvector |
+| step5 검색 | 법리 쿼리 5개를 만들고<br>HML 가중 하이브리드 검색으로 상위 50건을 고릅니다. | gpt-4o<br>pgvector |
+| step6 검증 | LLM 판사가 후보를 보고<br>채택·쿼리 재작성·웹 검색 중 하나를 고릅니다. | gpt-4o<br>Structured Output |
 
 ### step0 하이브리드 파싱
 
@@ -81,11 +81,11 @@
 
 | 결정 | 이유 |
 |---|---|
-| 문장 임베딩과 청크 임베딩을 따로 둠 | 문장 임베딩은 의미가 바뀌는 경계를 찾는 데만 쓰고, 검색에는 태그를 붙인 청크 전체의 의미가 필요합니다. |
-| topic으로 법리·본문을 나눠 4:6으로 가져옴 | 그냥 검색하면 판단 기준 같은 일반 법리 청크만 몰려와 사실관계가 비슷한 본문이 빠집니다(발표 72쪽). |
-| 쿼리에서 상표명·수치를 금지 | 판례에는 특정 상표명이나 '유사도 0.8' 같은 수치가 나오지 않아, 법리 용어로 상황을 추상화해야 맞는 판례가 걸립니다. |
-| HML 패턴이 같으면 1.2배 | 사건과 같은 관념·외관·호칭 양상을 다룬 판례가 먼저 오게 합니다(발표 75쪽). |
-| 절차 나열 본문은 0.5배 | 실질 판단 없이 판결·선고·법조문만 나열한 청크가 상위를 차지하지 않게 합니다. |
+| 문장 임베딩과<br>청크 임베딩을 따로 둠 | 문장 임베딩은 의미가 바뀌는 경계를 찾는 데만 쓰고,<br>검색에는 태그를 붙인 청크 전체의 의미가 필요합니다. |
+| topic으로 법리·본문을<br>나눠 4:6으로 가져옴 | 그냥 검색하면 판단 기준 같은 일반 법리 청크만 몰려와<br>사실관계가 비슷한 본문이 빠집니다(발표 72쪽). |
+| 쿼리에서<br>상표명·수치를 금지 | 판례에는 특정 상표명이나 '유사도 0.8' 같은 수치가 나오지 않아,<br>법리 용어로 상황을 추상화해야 맞는 판례가 걸립니다. |
+| HML 패턴이 같으면 1.2배 | 사건과 같은 관념·외관·호칭 양상을 다룬 판례가<br>먼저 오게 합니다(발표 75쪽). |
+| 절차 나열 본문은 0.5배 | 실질 판단 없이 판결·선고·법조문만 나열한 청크가<br>상위를 차지하지 않게 합니다. |
 
 ---
 
@@ -97,12 +97,12 @@
 
 | legal-rag-pipeline | 본 시스템 `src/` |
 |---|---|
-| step2·4: `topic`, `hml_pattern`을 붙여 `tbl_precedent`에 적재 | `tools/vector_store.py`의 `search_precedent()`가 같은 테이블·컬럼을 조회 |
-| step5: HML 1.2배·본문 0.5배·법리/본문 분리 검색 SQL | `tools/vector_store.py`의 `search_precedent()` SQL |
+| step2·4: `topic`, `hml_pattern`을 붙여<br>`tbl_precedent`에 적재 | `tools/vector_store.py`의 `search_precedent()`가<br>같은 테이블·컬럼을 조회 |
+| step5: HML 1.2배·본문 0.5배·<br>법리/본문 분리 검색 SQL | `tools/vector_store.py`의<br>`search_precedent()` SQL |
 | step5: `_score_to_hml()` | `utils/format.py`의 `score_to_hml()` |
-| step5: 상표명·수치를 금지한 쿼리 생성 프롬프트 | `configs/prompts.yaml`의 `query_generation` |
-| step5: 법리 비율 0.4, 쿼리당 20건, 상위 50건 | `configs/model_config.yaml`의 `precedent.legal_ratio`·`top_k`, `services/precedent.py` |
-| step6: `JudgeDecision`(approve·rewrite·web_search), 재시도 각 3회 | `model/schema.py`의 `JudgeDecision`, `services/precedent.py`의 `grade_precedents()` |
+| step5: 상표명·수치를 금지한<br>쿼리 생성 프롬프트 | `configs/prompts.yaml`의 `query_generation` |
+| step5: 법리 비율 0.4, 쿼리당 20건,<br>상위 50건 | `configs/model_config.yaml`의<br>`precedent.legal_ratio`·`top_k`<br>`services/precedent.py` |
+| step6: `JudgeDecision`<br>(approve·rewrite·web_search),<br>재시도 각 3회 | `model/schema.py`의 `JudgeDecision`<br>`services/precedent.py`의 `grade_precedents()` |
 
 ---
 
@@ -128,11 +128,11 @@ pip install -r requirements.txt
 | 환경변수 | 쓰는 단계 | 설명 |
 |---|---|---|
 | `TESSERACT_CMD` | step0 | Tesseract 실행 파일 경로 (선택) |
-| `AZURE_EMBEDDING_ENDPOINT`, `AZURE_EMBEDDING_API_KEY` | step2·3·5 | 임베딩용 Azure OpenAI |
-| `AZURE_EMBEDDING_DEPLOYMENT_NAME` | step2·5 | 임베딩 배포 이름 (step5 기본값 `text-embedding-3-large`) |
-| `DATABASE_URL` | step4·5 | PostgreSQL 접속 URL (SQLAlchemy 형식) |
-| `AZURE_OPENAI_ENDPOINT`, `AZURE_OPENAI_API_KEY`, `AZURE_OPENAI_DEPLOYMENT_NAME` | step5 | 쿼리 생성용 Azure OpenAI (기본 배포 `gpt-4o`) |
-| `AZURE_JUDGE_API_ENDPOINT`, `AZURE_JUDGE_API_KEY`, `AZURE_JUDGE_DEPLOYMENT_NAME` | step6 | 판례 검증용 Azure OpenAI (기본 배포 `gpt-4o`) |
+| `AZURE_EMBEDDING_ENDPOINT`<br>`AZURE_EMBEDDING_API_KEY` | step2·3·5 | 임베딩용 Azure OpenAI |
+| `AZURE_EMBEDDING_DEPLOYMENT_NAME` | step2·5 | 임베딩 배포 이름<br>(step5 기본값 `text-embedding-3-large`) |
+| `DATABASE_URL` | step4·5 | PostgreSQL 접속 URL<br>(SQLAlchemy 형식) |
+| `AZURE_OPENAI_ENDPOINT`<br>`AZURE_OPENAI_API_KEY`<br>`AZURE_OPENAI_DEPLOYMENT_NAME` | step5 | 쿼리 생성용 Azure OpenAI<br>(기본 배포 `gpt-4o`) |
+| `AZURE_JUDGE_API_ENDPOINT`<br>`AZURE_JUDGE_API_KEY`<br>`AZURE_JUDGE_DEPLOYMENT_NAME` | step6 | 판례 검증용 Azure OpenAI<br>(기본 배포 `gpt-4o`) |
 
 - `AZURE_EMBEDDING_ENDPOINT`는 step2·5에서는 리소스 주소(`https://<리소스>.openai.azure.com`)로, step3에서는 임베딩 요청 전체 URL(`…/openai/deployments/<배포 이름>/embeddings?api-version=…`)로 씁니다. step3을 돌릴 때는 전체 URL로 바꿔 주세요.
 - 본 시스템(`src/`)은 DB 주소를 `DB_URL`로 읽고, 이 파이프라인은 `DATABASE_URL`로 읽습니다.
