@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="926" height="689" viewBox="0 0 926 689" font-family="Pretendard, &#x27;Apple SD Gothic Neo&#x27;, &#x27;Malgun Gothic&#x27;, &#x27;Noto Sans KR&#x27;, sans-serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#94A3B8"/></marker><marker id="arrA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2563EB"/></marker><filter id="sh" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="1" stdDeviation="1.2" flood-color="#0F172A" flood-opacity="0.07"/></filter></defs>
+<rect x="0.5" y="0.5" width="925" height="688" rx="16" fill="#FFFFFF" stroke="#E5E7EB"/>
+<text x="28" y="48" font-size="20" font-weight="700" fill="#0F172A">Azure 리소스 구성</text>
+<text x="28" y="72" font-size="13" fill="#64748B">학습 · 서빙 · 일일 배치는 Azure ML에서 돌리고, 모델 호출은 Azure OpenAI 배포 4개로 역할을 나눴습니다</text>
+<rect x="28.0" y="90.0" width="278.3" height="541.0" rx="14" fill="#FFF9EC" stroke="#F3DFAE"/>
+<text x="42.0" y="111.0" font-size="13" font-weight="700" fill="#7A5200">Azure Machine Learning</text>
+<rect x="370.3" y="90.0" width="245.9" height="424.0" rx="14" fill="#F6F4FE" stroke="#DFD8F7"/>
+<text x="384.3" y="111.0" font-size="13" font-weight="700" fill="#4C35A8">Azure OpenAI 배포</text>
+<path d="M 167.1 213.0 L 167.1 231.0" fill="none" stroke="#94A3B8" stroke-width="1.6" marker-end="url(#arr)"/>
+<path d="M 167.1 308.0 L 167.1 326.0" fill="none" stroke="#94A3B8" stroke-width="1.6" marker-end="url(#arr)"/>
+<path d="M 167.1 421.0 L 167.1 403.0" fill="none" stroke="#94A3B8" stroke-width="1.6" marker-end="url(#arr)"/>
+<path d="M 290.3 269.5 L 323.3 269.5 Q 332.3 269.5 332.3 260.5 L 332.3 183.5 Q 332.3 174.5 341.3 174.5 L 386.3 174.5" fill="none" stroke="#94A3B8" stroke-width="1.6" marker-end="url(#arr)"/>
+<path d="M 290.3 269.5 L 386.3 269.5" fill="none" stroke="#94A3B8" stroke-width="1.6" marker-end="url(#arr)"/>
+<path d="M 290.3 269.5 L 323.3 269.5 Q 332.3 269.5 332.3 278.5 L 332.3 355.5 Q 332.3 364.5 341.3 364.5 L 386.3 364.5" fill="none" stroke="#94A3B8" stroke-width="1.6" marker-end="url(#arr)"/>
+<path d="M 290.3 269.5 L 323.3 269.5 Q 332.3 269.5 332.3 278.5 L 332.3 450.5 Q 332.3 459.5 341.3 459.5 L 386.3 459.5" fill="none" stroke="#94A3B8" stroke-width="1.6" marker-end="url(#arr)"/>
+<path d="M 290.3 269.5 L 323.3 269.5 Q 332.3 269.5 332.3 278.5 L 332.3 564.5 Q 332.3 573.5 341.3 573.5 L 680.2 573.5" fill="none" stroke="#94A3B8" stroke-width="1.6" marker-end="url(#arr)"/>
+<path d="M 290.3 573.5 L 680.2 573.5" fill="none" stroke="#94A3B8" stroke-width="1.6" marker-end="url(#arr)"/>
+<path d="M 680.2 459.5 L 657.2 459.5 Q 648.2 459.5 648.2 450.5 L 648.2 278.5 Q 648.2 269.5 639.2 269.5 L 600.2 269.5" fill="none" stroke="#2563EB" stroke-width="1.6" marker-end="url(#arrA)"/>
+<path d="M 680.2 459.5 L 600.2 459.5" fill="none" stroke="#2563EB" stroke-width="1.6" marker-end="url(#arrA)"/>
+<path d="M 789.1 498.0 L 789.1 532.0" fill="none" stroke="#2563EB" stroke-width="1.6" marker-end="url(#arrA)"/>
+<rect x="44.0" y="136.0" width="246.3" height="77.0" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.1" filter="url(#sh)"/>
+<text x="167.1" y="162.0" text-anchor="middle" font-size="14" font-weight="700" fill="#0F172A">Schedule</text>
+<text x="167.1" y="180.0" text-anchor="middle" font-size="12" fill="#64748B">Cron 0 1 * * * (UTC)</text>
+<text x="167.1" y="197.0" text-anchor="middle" font-size="12" fill="#64748B">매일 KST 10:00 실행</text>
+<rect x="44.0" y="231.0" width="246.3" height="77.0" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.1" filter="url(#sh)"/>
+<text x="167.1" y="257.0" text-anchor="middle" font-size="14" font-weight="700" fill="#0F172A">Pipeline Job · 일일 배치</text>
+<text x="167.1" y="275.0" text-anchor="middle" font-size="12" fill="#64748B">Compute Cluster Standard_DS3_v2</text>
+<text x="167.1" y="292.0" text-anchor="middle" font-size="12" fill="#64748B">노드 min 0 · max 1 · 커스텀 Docker</text>
+<rect x="44.0" y="326.0" width="246.3" height="77.0" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.1" filter="url(#sh)"/>
+<text x="167.1" y="352.0" text-anchor="middle" font-size="14" font-weight="700" fill="#0F172A">Managed Online Endpoint</text>
+<text x="167.1" y="370.0" text-anchor="middle" font-size="12" fill="#64748B">vLLM · Qwen2.5-7B 파인튜닝</text>
+<text x="167.1" y="387.0" text-anchor="middle" font-size="12" fill="#64748B">OpenAI 호환 API</text>
+<rect x="44.0" y="421.0" width="246.3" height="77.0" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.1" filter="url(#sh)"/>
+<text x="167.1" y="447.0" text-anchor="middle" font-size="14" font-weight="700" fill="#0F172A">QLoRA 파인튜닝</text>
+<text x="167.1" y="465.0" text-anchor="middle" font-size="12" fill="#64748B">GPU 16GB VRAM</text>
+<text x="167.1" y="482.0" text-anchor="middle" font-size="12" fill="#64748B">4bit 양자화 + 어댑터 학습</text>
+<rect x="44.0" y="535.0" width="246.3" height="77.0" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.1" filter="url(#sh)"/>
+<text x="167.1" y="561.0" text-anchor="middle" font-size="14" font-weight="700" fill="#0F172A">수집 파이프라인 · Compute Job</text>
+<text x="167.1" y="579.0" text-anchor="middle" font-size="12" fill="#64748B">GPU Compute Cluster</text>
+<text x="167.1" y="596.0" text-anchor="middle" font-size="12" fill="#64748B">Container Jobs에서 전환</text>
+<rect x="386.3" y="136.0" width="213.9" height="77.0" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.1" filter="url(#sh)"/>
+<text x="493.3" y="162.0" text-anchor="middle" font-size="14" font-weight="700" fill="#0F172A">gpt-5.1-chat</text>
+<text x="493.3" y="180.0" text-anchor="middle" font-size="12" fill="#64748B">판례 검증 · 보고서 평가 · 식별력</text>
+<text x="493.3" y="197.0" text-anchor="middle" font-size="12" fill="#64748B">관념 Vision 묘사 · 호칭 음역</text>
+<rect x="386.3" y="231.0" width="213.9" height="77.0" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.1" filter="url(#sh)"/>
+<text x="493.3" y="257.0" text-anchor="middle" font-size="14" font-weight="700" fill="#0F172A">gpt-4o</text>
+<text x="493.3" y="275.0" text-anchor="middle" font-size="12" fill="#64748B">판례 검색 쿼리 생성</text>
+<text x="493.3" y="292.0" text-anchor="middle" font-size="12" fill="#64748B">판례 파이프라인 쿼리 · 검증</text>
+<rect x="386.3" y="326.0" width="213.9" height="77.0" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.1" filter="url(#sh)"/>
+<text x="493.3" y="352.0" text-anchor="middle" font-size="14" font-weight="700" fill="#0F172A">gpt-4o-mini</text>
+<text x="493.3" y="370.0" text-anchor="middle" font-size="12" fill="#64748B">거절 사유 검색 쿼리</text>
+<text x="493.3" y="387.0" text-anchor="middle" font-size="12" fill="#64748B">앙상블 단계</text>
+<rect x="386.3" y="421.0" width="213.9" height="77.0" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.1" filter="url(#sh)"/>
+<text x="493.3" y="447.0" text-anchor="middle" font-size="14" font-weight="700" fill="#0F172A">text-embedding-3-large</text>
+<text x="493.3" y="465.0" text-anchor="middle" font-size="12" fill="#64748B">3072차원</text>
+<text x="493.3" y="482.0" text-anchor="middle" font-size="12" fill="#64748B">관념 · 판례 · 거절 사유 검색</text>
+<rect x="680.2" y="421.0" width="217.8" height="77.0" rx="10" fill="#F5F9FF" stroke="#2563EB" stroke-width="1.8" filter="url(#sh)"/>
+<text x="789.1" y="447.0" text-anchor="middle" font-size="14" font-weight="700" fill="#0F172A">판례 RAG 파이프라인</text>
+<text x="789.1" y="465.0" text-anchor="middle" font-size="12" fill="#64748B">legal-rag-pipeline/</text>
+<text x="789.1" y="482.0" text-anchor="middle" font-size="12" fill="#64748B">step0~6 스크립트</text>
+<rect x="859.4" y="412.0" width="32.6" height="18" rx="9" fill="#DBEAFE"/><text x="875.7" y="424.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1D4ED8">담당</text>
+<path d="M 680.2 538.0 A 108.9 6 0 0 1 898.0 538.0 L 898.0 609.0 A 108.9 6 0 0 1 680.2 609.0 Z" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.1" filter="url(#sh)"/>
+<path d="M 680.2 538.0 A 108.9 6 0 0 0 898.0 538.0" fill="none" stroke="#CBD5E1" stroke-width="1.1"/>
+<text x="789.1" y="568.0" text-anchor="middle" font-size="14" font-weight="700" fill="#0F172A">PostgreSQL + pgvector</text>
+<text x="789.1" y="586.0" text-anchor="middle" font-size="12" fill="#64748B">상표 · 판례 · 거절 사유</text>
+<text x="789.1" y="603.0" text-anchor="middle" font-size="12" fill="#64748B">위험군 이력</text>
+<rect x="28" y="642" width="22" height="14" rx="4" fill="#F5F9FF" stroke="#2563EB" stroke-width="1.6"/>
+<text x="58" y="653" font-size="12.0" fill="#64748B">담당 영역 (판례 파이프라인)</text>
+</svg>

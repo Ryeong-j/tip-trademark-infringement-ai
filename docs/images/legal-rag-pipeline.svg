@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="859" height="768" viewBox="0 0 859 768" font-family="Pretendard, &#x27;Apple SD Gothic Neo&#x27;, &#x27;Malgun Gothic&#x27;, &#x27;Noto Sans KR&#x27;, sans-serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#94A3B8"/></marker><marker id="arrA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2563EB"/></marker><filter id="sh" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="1" stdDeviation="1.2" flood-color="#0F172A" flood-opacity="0.07"/></filter></defs>
+<rect x="0.5" y="0.5" width="858" height="767" rx="16" fill="#FFFFFF" stroke="#E5E7EB"/>
+<text x="28" y="48" font-size="20" font-weight="700" fill="#0F172A">판례 RAG 파이프라인 (legal-rag-pipeline)</text>
+<text x="28" y="72" font-size="13" fill="#64748B">판결문 요지집 PDF를 판례 벡터 DB로 만들고, 사건마다 법리 쿼리로 찾은 판례를 LLM이 검증합니다</text>
+<rect x="28.0" y="90.0" width="260.1" height="620.0" rx="14" fill="#F2F7FE" stroke="#D3E3F8"/>
+<text x="42.0" y="111.0" font-size="13" font-weight="700" fill="#1E4E8C">① 판례 DB 구축 · 한 번 실행</text>
+<rect x="576.7" y="90.0" width="253.8" height="620.0" rx="14" fill="#F6F4FE" stroke="#DFD8F7"/>
+<text x="590.7" y="111.0" font-size="13" font-weight="700" fill="#4C35A8">② 사건마다 검색 · 검증</text>
+<path d="M 158.0 213.0 L 158.0 231.0" fill="none" stroke="#94A3B8" stroke-width="1.6" marker-end="url(#arr)"/>
+<path d="M 158.0 308.0 L 158.0 326.0" fill="none" stroke="#94A3B8" stroke-width="1.6" marker-end="url(#arr)"/>
+<path d="M 158.0 403.0 L 158.0 421.0" fill="none" stroke="#94A3B8" stroke-width="1.6" marker-end="url(#arr)"/>
+<path d="M 158.0 498.0 L 158.0 516.0" fill="none" stroke="#94A3B8" stroke-width="1.6" marker-end="url(#arr)"/>
+<path d="M 158.0 593.0 L 158.0 614.0" fill="none" stroke="#94A3B8" stroke-width="1.6" marker-end="url(#arr)"/>
+<path d="M 272.1 652.5 L 352.1 652.5" fill="none" stroke="#94A3B8" stroke-width="1.6" marker-end="url(#arr)"/>
+<path d="M 512.7 652.5 L 535.7 652.5 Q 544.7 652.5 544.7 643.5 L 544.7 468.5 Q 544.7 459.5 553.7 459.5 L 592.7 459.5" fill="none" stroke="#94A3B8" stroke-width="1.6" marker-end="url(#arr)"/>
+<path d="M 703.6 213.0 L 703.6 231.0" fill="none" stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+<path d="M 703.6 308.0 L 703.6 326.0" fill="none" stroke="#94A3B8" stroke-width="1.6" marker-end="url(#arr)"/>
+<path d="M 703.6 403.0 L 703.6 421.0" fill="none" stroke="#94A3B8" stroke-width="1.6" marker-end="url(#arr)"/>
+<path d="M 703.6 498.0 L 703.6 516.0" fill="none" stroke="#94A3B8" stroke-width="1.6" marker-end="url(#arr)"/>
+<path d="M 703.6 593.0 L 703.6 614.0" fill="none" stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+<path d="M 814.6 554.5 L 818.8 554.5 Q 823.0 554.5 823.0 550.3 L 823.0 273.7 Q 823.0 269.5 818.8 269.5 L 814.6 269.5" fill="none" stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+<rect x="44.0" y="136.0" width="228.1" height="77.0" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.1" filter="url(#sh)"/>
+<text x="158.0" y="162.0" text-anchor="middle" font-size="14" font-weight="700" fill="#0F172A">판결문 요지집 PDF</text>
+<text x="158.0" y="180.0" text-anchor="middle" font-size="12" fill="#64748B">상표 판결문 요지집 22·24·25호</text>
+<text x="158.0" y="197.0" text-anchor="middle" font-size="12" fill="#64748B">표 · 상표 이미지 · 본문 혼재</text>
+<rect x="44.0" y="231.0" width="228.1" height="77.0" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.1" filter="url(#sh)"/>
+<text x="158.0" y="257.0" text-anchor="middle" font-size="14" font-weight="700" fill="#0F172A">step0 하이브리드 파싱</text>
+<text x="158.0" y="275.0" text-anchor="middle" font-size="12" fill="#64748B">본문 PyMuPDF · 표 Tesseract OCR</text>
+<text x="158.0" y="292.0" text-anchor="middle" font-size="12" fill="#64748B">사건번호 이력 · 지정상품 · 이미지</text>
+<rect x="44.0" y="326.0" width="228.1" height="77.0" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.1" filter="url(#sh)"/>
+<text x="158.0" y="352.0" text-anchor="middle" font-size="14" font-weight="700" fill="#0F172A">step1 법률 문서 정제</text>
+<text x="158.0" y="370.0" text-anchor="middle" font-size="12" fill="#64748B">OCR 노이즈 단어 제거</text>
+<text x="158.0" y="387.0" text-anchor="middle" font-size="12" fill="#64748B">띄어쓰기 · 법률 용어 교정</text>
+<rect x="44.0" y="421.0" width="228.1" height="77.0" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.1" filter="url(#sh)"/>
+<text x="158.0" y="447.0" text-anchor="middle" font-size="14" font-weight="700" fill="#0F172A">step2 하이브리드 청킹</text>
+<text x="158.0" y="465.0" text-anchor="middle" font-size="12" fill="#64748B">문장 유사도 0.6 + 장·항 규칙</text>
+<text x="158.0" y="482.0" text-anchor="middle" font-size="12" fill="#64748B">topic · HML 태깅 (부정 표현 제외)</text>
+<rect x="44.0" y="516.0" width="228.1" height="77.0" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.1" filter="url(#sh)"/>
+<text x="158.0" y="542.0" text-anchor="middle" font-size="14" font-weight="700" fill="#0F172A">step3 청크 임베딩</text>
+<text x="158.0" y="560.0" text-anchor="middle" font-size="12" fill="#64748B">text-embedding-3-large</text>
+<text x="158.0" y="577.0" text-anchor="middle" font-size="12" fill="#64748B">3072차원 · 16개씩 배치</text>
+<rect x="44.0" y="614.0" width="228.1" height="77.0" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.1" filter="url(#sh)"/>
+<text x="158.0" y="640.0" text-anchor="middle" font-size="14" font-weight="700" fill="#0F172A">step4 DB 적재</text>
+<text x="158.0" y="658.0" text-anchor="middle" font-size="12" fill="#64748B">pgvector 확장 · 테이블 생성</text>
+<text x="158.0" y="675.0" text-anchor="middle" font-size="12" fill="#64748B">50건 단위 커밋</text>
+<path d="M 352.1 617.0 A 80.3 6 0 0 1 512.7 617.0 L 512.7 688.0 A 80.3 6 0 0 1 352.1 688.0 Z" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.1" filter="url(#sh)"/>
+<path d="M 352.1 617.0 A 80.3 6 0 0 0 512.7 617.0" fill="none" stroke="#CBD5E1" stroke-width="1.1"/>
+<text x="432.4" y="647.0" text-anchor="middle" font-size="14" font-weight="700" fill="#0F172A">tbl_precedent</text>
+<text x="432.4" y="665.0" text-anchor="middle" font-size="12" fill="#64748B">청크 · 3072차원 벡터</text>
+<text x="432.4" y="682.0" text-anchor="middle" font-size="12" fill="#64748B">topic · HML · 사건 이력</text>
+<rect x="592.7" y="136.0" width="221.8" height="77.0" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.1" stroke-dasharray="5 4" filter="url(#sh)"/>
+<text x="703.6" y="162.0" text-anchor="middle" font-size="14" font-weight="700" fill="#0F172A">앙상블 모델 출력</text>
+<text x="703.6" y="180.0" text-anchor="middle" font-size="12" fill="#64748B">지정상품 · 시각 묘사</text>
+<text x="703.6" y="197.0" text-anchor="middle" font-size="12" fill="#64748B">요소별 가중치 · 점수</text>
+<rect x="592.7" y="231.0" width="221.8" height="77.0" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.1" filter="url(#sh)"/>
+<text x="703.6" y="257.0" text-anchor="middle" font-size="14" font-weight="700" fill="#0F172A">step5 법률 쿼리 생성</text>
+<text x="703.6" y="275.0" text-anchor="middle" font-size="12" fill="#64748B">gpt-4o · 쿼리 5개</text>
+<text x="703.6" y="292.0" text-anchor="middle" font-size="12" fill="#64748B">상표명 · 수치 사용 금지</text>
+<rect x="592.7" y="326.0" width="221.8" height="77.0" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.1" filter="url(#sh)"/>
+<text x="703.6" y="352.0" text-anchor="middle" font-size="14" font-weight="700" fill="#0F172A">step5 타깃 HML 계산</text>
+<text x="703.6" y="370.0" text-anchor="middle" font-size="12" fill="#64748B">사건 점수 → 관념·외관·호칭 H/M/L</text>
+<text x="703.6" y="387.0" text-anchor="middle" font-size="12" fill="#64748B">0.8 이상 H · 0.4 이상 M</text>
+<rect x="592.7" y="421.0" width="221.8" height="77.0" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.1" filter="url(#sh)"/>
+<text x="703.6" y="447.0" text-anchor="middle" font-size="14" font-weight="700" fill="#0F172A">step5 하이브리드 검색</text>
+<text x="703.6" y="465.0" text-anchor="middle" font-size="12" fill="#64748B">HML 일치 ×1.2 · 절차 나열 ×0.5</text>
+<text x="703.6" y="482.0" text-anchor="middle" font-size="12" fill="#64748B">법리 8 : 본문 12 · 상위 50</text>
+<rect x="592.7" y="516.0" width="221.8" height="77.0" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.1" filter="url(#sh)"/>
+<text x="703.6" y="542.0" text-anchor="middle" font-size="14" font-weight="700" fill="#0F172A">step6 LLM 판사 검증</text>
+<text x="703.6" y="560.0" text-anchor="middle" font-size="12" fill="#64748B">gpt-4o Structured Output</text>
+<text x="703.6" y="577.0" text-anchor="middle" font-size="12" fill="#64748B">approve · rewrite · web_search</text>
+<rect x="592.7" y="614.0" width="221.8" height="77.0" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.1" stroke-dasharray="5 4" filter="url(#sh)"/>
+<text x="703.6" y="640.0" text-anchor="middle" font-size="14" font-weight="700" fill="#0F172A">보고서 생성 (src/)</text>
+<text x="703.6" y="658.0" text-anchor="middle" font-size="12" fill="#64748B">채택 판례 + 채택 근거</text>
+<text x="703.6" y="675.0" text-anchor="middle" font-size="12" fill="#64748B">법리 4 : 본문 6 비율로 채택</text>
+<rect x="28" y="721" width="22" height="14" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-dasharray="4 3"/>
+<text x="58" y="732" font-size="12.0" fill="#64748B">본 시스템(src/)과 주고받는 부분 · 재작성 루프</text>
+</svg>
