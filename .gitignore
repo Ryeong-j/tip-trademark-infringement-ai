@@ -11,4 +11,9 @@ setup_azure_resources.sh
 절차.txt
 .cursor/rules/tip-project-architecture.mdc
 *.pyc
-README.md
+
+# legal-rag-pipeline: 판결문 요지집 원문 PDF와 단계별 중간 산출물은 올리지 않음
+legal-rag-pipeline/*.pdf
+legal-rag-pipeline/step0_parsing_image/
+legal-rag-pipeline/step*.json
+legal-rag-pipeline/*.npz
