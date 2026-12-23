@@ -140,6 +140,7 @@ pip install -r requirements.txt
 ### 실행 순서
 
 step1부터는 입력·출력 파일을 현재 폴더 기준으로 다루므로 이 폴더 안에서 실행합니다.
+입출력 파일 이름, 모델 배포 이름, 청킹·검색 임계값은 스크립트마다 맨 위 `설정` 블록에 모아 두었습니다.
 
 ```bash
 python step0_parsing.py            # PDF → step0_parsing.json, step0_parsing_image/

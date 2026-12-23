@@ -1,63 +1,83 @@
-import os
-import json
-import asyncio
-import logging
-from typing import List, Dict, Any, Optional
-from pydantic import BaseModel, Field
-from langchain_openai import AzureChatOpenAI
-from langchain_core.messages import SystemMessage, HumanMessage
-from dotenv import load_dotenv
+"""step6: step5 검색 결과를 LLM 판사가 검토해 채택·쿼리 재작성·웹 검색 중 하나를 고릅니다.
 
-# 로그 설정
+채택한 판례마다 근거(judge_reasoning)를 짝지어 남기고, 재시도 한도를 넘기거나 호출이 실패해도 상위 판례로 진행합니다.
+입력: step5_search.json
+출력: step6_evaluation.json (grading_decision, refined_precedents 등 그래프 상태)
+"""
+import asyncio
+import json
+import logging
+import os
+from typing import Any, Dict, List
+
+from dotenv import load_dotenv
+from langchain_core.messages import HumanMessage, SystemMessage
+from langchain_openai import AzureChatOpenAI
+from pydantic import BaseModel, Field
+
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 load_dotenv()
 
-# 1. 출력 구조 정의 (Pydantic)
+# ===== 설정 =====
+INPUT_FILE = "step5_search.json"
+OUTPUT_FILE = "step6_evaluation.json"
+
+# 판례 검증용 Azure OpenAI
+JUDGE_ENDPOINT = os.getenv("AZURE_JUDGE_API_ENDPOINT")
+JUDGE_DEPLOYMENT = os.getenv("AZURE_JUDGE_DEPLOYMENT_NAME", "gpt-4o")
+JUDGE_API_VERSION = "2024-08-01-preview"
+
+MAX_REWRITE = 3                 # 쿼리 재작성 최대 횟수
+MAX_WEB_SEARCH = 3              # 웹 검색 최대 횟수
+CONTEXT_TOP_N = 25              # 판사에게 보여 줄 후보 수
+CONTEXT_CHARS = 500             # 후보마다 보여 줄 본문 길이
+FORCED_APPROVE_TOP_N = 10       # 재시도 한도를 모두 넘겼을 때 승인할 상위 판례 수
+FAILURE_FALLBACK_TOP_N = 5      # 검증 호출이 실패했을 때 넘길 상위 판례 수
+
+
+# 출력 구조 (Structured Output)
 class JudgeDecision(BaseModel):
     decision: str = Field(description="결정: 'approve', 'rewrite', 'web_search'")
     relevant_indices: List[int] = Field(description="적합한 판례의 인덱스 목록")
     reasoning: List[str] = Field(description="채택된 각 판례에 대한 구체적 법리 근거 (인덱스 목록과 순서 일치 필수)")
     feedback_or_query: str = Field(description="부적합 시 재검색 가이드 또는 웹 검색 키워드")
 
+
 class Step6PrecedentJudge:
     def __init__(self):
         self.llm = AzureChatOpenAI(
-            azure_endpoint=os.getenv("AZURE_JUDGE_API_ENDPOINT"),
+            azure_endpoint=JUDGE_ENDPOINT,
             api_key=os.getenv("AZURE_JUDGE_API_KEY"),
-            deployment_name=os.getenv("AZURE_JUDGE_DEPLOYMENT_NAME", "gpt-4o"),
-            api_version="2024-08-01-preview",
+            deployment_name=JUDGE_DEPLOYMENT,
+            api_version=JUDGE_API_VERSION,
             temperature=0
         )
         self.structured_llm = self.llm.with_structured_output(JudgeDecision)
-        
-        # 설정값 (모델 컨피그)
-        self.MAX_REWRITE = 3
-        self.MAX_WEB = 3
 
     async def run_judge_node(self, state: Dict[str, Any]) -> Dict[str, Any]:
         """GraphState 기반 판례 검증 노드"""
-        precedents = state.get("results", [])  # Step 5 결과
+        precedents = state.get("results", [])  # step5 결과
         legal_analysis = state.get("legal_analysis", "상표 유사성 판단")
         rewrite_count = state.get("rewrite_count", 0)
         web_search_count = state.get("web_search_count", 0)
 
         # [상태 제어 1] 한도 초과 시 강제 승인 (Fallback)
-        if rewrite_count >= self.MAX_REWRITE and web_search_count >= self.MAX_WEB:
+        if rewrite_count >= MAX_REWRITE and web_search_count >= MAX_WEB_SEARCH:
             logger.warning("🚨 모든 검색 재시도 한도 초과. 현재 데이터로 강제 진행.")
-            return {"grading_decision": "approved", "refined_precedents": precedents[:10], "is_precedent_exists": len(precedents) > 0}
+            return {"grading_decision": "approved", "refined_precedents": precedents[:FORCED_APPROVE_TOP_N], "is_precedent_exists": len(precedents) > 0}
 
         # [상태 제어 2] 검색 결과 0건일 때
         if not precedents:
-            if rewrite_count < self.MAX_REWRITE:
+            if rewrite_count < MAX_REWRITE:
                 return {"grading_decision": "rewrite", "query_feedback": "검색 결과 0건", "rewrite_count": rewrite_count + 1}
             return {"grading_decision": "web_search", "web_search_count": web_search_count + 1}
 
         # [상태 제어 3] LLM 판사 검증 수행
         # HML 패턴 정보를 포함하여 판사에게 우선순위 힌트 제공
         context_text = "\n".join([
-            f"[{i}] {p.get('topic')} | {p.get('hml_pattern')} | {p.get('content')[:500]}..." # 컨텍스트 확장을 위해 500자로 상향
-            for i, p in enumerate(precedents[:25]) 
+            f"[{i}] {p.get('topic')} | {p.get('hml_pattern')} | {p.get('content')[:CONTEXT_CHARS]}..."
+            for i, p in enumerate(precedents[:CONTEXT_TOP_N])
         ])
 
         system_prompt = """당신은 대한민국 상표 전문 판사입니다. 
@@ -77,10 +97,10 @@ class Step6PrecedentJudge:
                 HumanMessage(content=user_prompt)
             ])
 
-            # [분기 처리] 판사 결정에 따른 상태 반환
+            # 판사 결정에 따라 다음 상태를 돌려준다
             if result.decision == "approve" and result.relevant_indices:
                 refined = []
-                # [비판적 수정] enumerate를 사용하여 인덱스와 근거의 순서 기반 매칭 수행 (Index Error 방지)
+                # 인덱스와 근거를 순서대로 짝짓고, 범위를 벗어난 항목은 건너뛴다
                 for i, idx in enumerate(result.relevant_indices):
                     if 0 <= idx < len(precedents) and i < len(result.reasoning):
                         p = precedents[idx].copy()
@@ -88,7 +108,7 @@ class Step6PrecedentJudge:
                         refined.append(p)
                     else:
                         logger.warning(f"⚠️ 인덱스 {idx} 또는 근거 {i}번이 범위를 벗어나 스킵되었습니다.")
-                
+
                 return {
                     "grading_decision": "approved",
                     "refined_precedents": refined,
@@ -102,7 +122,7 @@ class Step6PrecedentJudge:
                     "rewrite_count": rewrite_count + 1
                 }
 
-            else: # web_search
+            else:  # web_search
                 return {
                     "grading_decision": "web_search",
                     "web_search_keywords": [result.feedback_or_query],
@@ -111,14 +131,14 @@ class Step6PrecedentJudge:
 
         except Exception as e:
             logger.error(f"❌ 검증 프로세스 실패: {e}")
-            # 에러 발생 시 최소한의 데이터라도 반환하여 파이프라인 중단 방지
-            return {"grading_decision": "approved", "refined_precedents": precedents[:5], "is_precedent_exists": len(precedents) > 0}
+            # 실패해도 상위 판례를 넘겨 파이프라인이 멈추지 않게 한다
+            return {"grading_decision": "approved", "refined_precedents": precedents[:FAILURE_FALLBACK_TOP_N], "is_precedent_exists": len(precedents) > 0}
 
-# 실행 예시 (테스트용)
+
+# 실행 예시: step5 결과로 검증 노드를 한 번 돌린다
 if __name__ == "__main__":
-    # 파일명은 실제 환경에 맞춰 수정 필요
     try:
-        with open("step5_search.json", "r", encoding="utf-8") as f:
+        with open(INPUT_FILE, "r", encoding="utf-8") as f:
             step5_results = json.load(f)
 
         initial_state = {
@@ -130,10 +150,10 @@ if __name__ == "__main__":
 
         judge = Step6PrecedentJudge()
         final_state = asyncio.run(judge.run_judge_node(initial_state))
-        
-        with open("step6_evaluation.json", "w", encoding="utf-8") as f:
+
+        with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
             json.dump(final_state, f, ensure_ascii=False, indent=4)
-        
+
         print(f"✅ 검증 완료: {len(final_state.get('refined_precedents', []))}개의 판례가 최종 채택되었습니다.")
     except FileNotFoundError:
-        print("❌ step5_search.json 파일이 없습니다. 경로를 확인해주세요.")
+        print(f"❌ {INPUT_FILE} 파일이 없습니다. 경로를 확인해주세요.")
