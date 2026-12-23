@@ -142,13 +142,13 @@ pip install -r requirements.txt
 step1부터는 입력·출력 파일을 현재 폴더 기준으로 다루므로 이 폴더 안에서 실행합니다.
 
 ```bash
-python step0_parsing.py                  # PDF → step0_parsing.json, step0_parsing_image/
-python step1_cleansing.py                # → step1_cleansing.json
-python step2_semantic_chunking_final.py  # → step2_semantic_chunking_final.json
-python step3_embedding_final.py          # → step3_embedding_final.npz
-python step4_uploadDB_final.py           # → tbl_precedent 적재
-python step5_search_final.py             # 예시 사건 검색 → step5_final5.json
-python step6_evaluation_final.py         # step5 결과 검증 → step6_final.json
+python step0_parsing.py            # PDF → step0_parsing.json, step0_parsing_image/
+python step1_cleansing.py          # → step1_cleansing.json
+python step2_semantic_chunking.py  # → step2_semantic_chunking.json
+python step3_embedding.py          # → step3_embedding.npz
+python step4_upload_db.py          # → tbl_precedent 적재
+python step5_search.py             # 예시 사건 검색 → step5_search.json
+python step6_evaluation.py         # step5 결과 검증 → step6_evaluation.json
 ```
 
 step5·6의 `__main__`에는 시연용 예시 사건(상표명 `AURORA`, 고급 손목시계, 문자 왼쪽 나선형 도형)이 들어 있습니다.
@@ -162,7 +162,7 @@ step5·6의 `__main__`에는 시연용 예시 사건(상표명 `AURORA`, 고급 
 
 `results/`에는 예시 사건 하나를 돌린 출력이 있습니다. 정량 평가가 아니라 동작을 확인하는 예시입니다.
 
-`step6_final.json`에서 LLM 판사는 후보 중 5건을 채택했습니다(`approved`).
+`step6_evaluation.json`에서 LLM 판사는 후보 중 5건을 채택했습니다(`approved`).
 법리 2건과 본문 3건으로, 프롬프트에서 지시한 4:6 비율과 같습니다.
 
 | 사건번호 | 사건 이력 | topic | HML (C-V-P) | 점수 |
@@ -174,7 +174,6 @@ step5·6의 `__main__`에는 시연용 예시 사건(상표명 `AURORA`, 고급 
 | 2021후10039 | 2018당4332 → 2020허1137 → 2021후10039 | 법리 | MHH | 0.490 |
 
 판례마다 LLM이 남긴 채택 근거(`judge_reasoning`)가 붙어 있습니다.
-`step5_search_final.json`은 다른 예시 사건의 쿼리 5개를 담은 이전 버전 출력이라 형식이 조금 다르고, 검색 결과 목록은 비어 있습니다.
 
 ---
 

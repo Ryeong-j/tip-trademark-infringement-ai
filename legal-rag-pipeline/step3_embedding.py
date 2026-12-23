@@ -97,7 +97,7 @@ class CloudChunkEmbedder:
 
         return np.array(all_embeddings, dtype=np.float32), final_metadata_list
 
-def run_step3_cloud(input_file='step2_semantic_chunking_final.json', output_npz='step3_embedding_final.npz'):
+def run_step3_cloud(input_file='step2_semantic_chunking.json', output_npz='step3_embedding.npz'):
     if not os.path.exists(input_file):
         print(f"❌ 입력 파일({input_file})이 없습니다.")
         return

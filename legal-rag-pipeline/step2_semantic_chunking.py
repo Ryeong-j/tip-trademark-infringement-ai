@@ -134,7 +134,7 @@ class LegalMetadataExtractor:
         return {"topic": '법리' if is_legal else '본문', "pattern": self._get_hml(text)}
 
 # [Production 전용] 대용량 처리 함수
-def run_step2_full_production(input_file='step1_cleansing.json', output_file='step2_semantic_chunking_final.json'):
+def run_step2_full_production(input_file='step1_cleansing.json', output_file='step2_semantic_chunking.json'):
     if not os.path.exists(input_file):
         print(f"❌ 입력 파일 {input_file}이 존재하지 않습니다.")
         return

@@ -127,6 +127,6 @@ if __name__ == "__main__":
         "calibrated_scores": {"visual": 0.88, "phonetic": 0.45, "conceptual": 0.32}
     }
     output = searcher.hybrid_search(full_log_input)
-    with open("step5_final5.json", "w", encoding="utf-8") as f:
+    with open("step5_search.json", "w", encoding="utf-8") as f:
         json.dump(output, f, ensure_ascii=False, indent=4)
     print(f"✅ 검색 완료. 상표명 '{full_log_input['mark_name']}' 배제 및 법리 최적화 수행.")

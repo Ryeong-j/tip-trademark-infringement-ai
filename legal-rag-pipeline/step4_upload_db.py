@@ -29,7 +29,7 @@ class LegalPrecedent(Base):
     ruling_history = Column(Text)
     # reg_date는 DB에서 DEFAULT CURRENT_TIMESTAMP로 자동 처리됨
 
-def upload_to_final_db(npz_file: str = 'step3_embedding_final.npz', batch_size: int = 50):
+def upload_to_final_db(npz_file: str = 'step3_embedding.npz', batch_size: int = 50):
     """Step 3의 통합 팩을 읽어 tbl_precedent에 적재"""
     if not os.path.exists(npz_file):
         print(f"❌ {npz_file} 파일이 없습니다. Step 3를 먼저 실행하세요.")

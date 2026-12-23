@@ -118,7 +118,7 @@ class Step6PrecedentJudge:
 if __name__ == "__main__":
     # 파일명은 실제 환경에 맞춰 수정 필요
     try:
-        with open("step5_final5.json", "r", encoding="utf-8") as f:
+        with open("step5_search.json", "r", encoding="utf-8") as f:
             step5_results = json.load(f)
 
         initial_state = {
@@ -131,9 +131,9 @@ if __name__ == "__main__":
         judge = Step6PrecedentJudge()
         final_state = asyncio.run(judge.run_judge_node(initial_state))
         
-        with open("step6_final.json", "w", encoding="utf-8") as f:
+        with open("step6_evaluation.json", "w", encoding="utf-8") as f:
             json.dump(final_state, f, ensure_ascii=False, indent=4)
         
         print(f"✅ 검증 완료: {len(final_state.get('refined_precedents', []))}개의 판례가 최종 채택되었습니다.")
     except FileNotFoundError:
-        print("❌ step5_final5.json 파일이 없습니다. 경로를 확인해주세요.")
+        print("❌ step5_search.json 파일이 없습니다. 경로를 확인해주세요.")
